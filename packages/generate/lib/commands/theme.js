@@ -263,10 +263,14 @@ After the first run the token gets stored in your system's keychain and will be 
 				themeDir + '/package.json',
 				themeDir + '/phpcs.xml.dist',
 				themeDir + '/webpack.config.js',
+				themeDir + '/eslint.config.js',
 				themeDir + '/style.css',
+				themeDir + '/assets/js/src/**/*.{js,ts,tsx}',
 				themeDir + '/**/*.php',
 				themeDir + '/**/*.html',
 			],
+			// Don't fail when the template drops one of these files.
+			allowEmptyPaths: true,
 			from: [
 				/Theme Name([^:])/g, // Ignore the colon so that in "Theme Name: Theme Name" only the second is replaced.
 				/Required\\ThemeName/g,

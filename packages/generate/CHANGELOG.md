@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * Plugin: Support the plugin boilerplate without `webpack.config.js`.
 * Plugin: Replace placeholders in PHP files of `assets/src`, in `assets/dist` and in `eslint.config.js`.
 * Plugin: Remove the built example block and reset the blocks manifest when removing the example block.
+* Theme: Replace placeholders in `eslint.config.js` and in the JavaScript sources of `assets/js/src`.
 
 ## [0.5.1] - 2025-11-06
 
