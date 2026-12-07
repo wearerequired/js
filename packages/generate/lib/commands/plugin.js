@@ -258,11 +258,14 @@ After the first run the token gets stored in your system's keychain and will be 
 		await runStep( 'Removing example block', 'Could not remove example block.', async () => {
 			await rimraf( pluginDir + '/assets/src/blocks/example' );
 
-			await replace( {
-				files: pluginDir + '/inc/Blocks/namespace.php',
-				from: /\tregister_block_type\(.*\);\n/s,
-				to: '',
-			} );
+			// The built block is committed and every directory in assets/dist/blocks gets registered.
+			await rimraf( pluginDir + '/assets/dist/blocks/example' );
+
+			// wp-scripts does not rewrite the manifest when there are no blocks left to build.
+			await fs.writeFile(
+				pluginDir + '/assets/dist/blocks/blocks-manifest.php',
+				'<?php\n// This file is generated. Do not modify it manually.\nreturn array();\n'
+			);
 		} );
 	}
 
@@ -274,10 +277,14 @@ After the first run the token gets stored in your system's keychain and will be 
 				pluginDir + '/composer.json',
 				pluginDir + '/package.json',
 				pluginDir + '/phpcs.xml.dist',
+				pluginDir + '/eslint.config.js',
 				pluginDir + '/plugin.php',
 				pluginDir + '/inc/**/*.php',
 				pluginDir + '/assets/src/**/*.{ts,tsx,js,json,css,php}',
+				pluginDir + '/assets/dist/**/*.{js,json,css,php}',
 			],
+			// Don't fail when the template drops one of these files.
+			allowEmptyPaths: true,
 			from: [
 				/Plugin Name([^:])/g, // Ignore the colon so that in "Plugin Name: Plugin Name" only the second is replaced.
 				/Required\\PluginName/g,
